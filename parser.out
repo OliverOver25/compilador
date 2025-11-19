@@ -1,0 +1,210 @@
+Created by PLY version 3.11 (http://www.dabeaz.com/ply)
+
+Grammar
+
+Rule 0     S' -> program
+Rule 1     program -> instructions
+Rule 2     instructions -> instructions instruction
+Rule 3     instructions -> instruction
+Rule 4     instruction -> PAPER NUMBER NEWLINE
+Rule 5     instruction -> PEN NUMBER NEWLINE
+Rule 6     instruction -> LINE NUMBER NUMBER NUMBER NUMBER NEWLINE
+Rule 7     instruction -> PAPER NUMBER
+Rule 8     instruction -> PEN NUMBER
+Rule 9     instruction -> LINE NUMBER NUMBER NUMBER NUMBER
+
+Terminals, with rules where they appear
+
+LINE                 : 6 9
+NEWLINE              : 4 5 6
+NUMBER               : 4 5 6 6 6 6 7 8 9 9 9 9
+PAPER                : 4 7
+PEN                  : 5 8
+error                : 
+
+Nonterminals, with rules where they appear
+
+instruction          : 2 3
+instructions         : 1 2
+program              : 0
+
+Parsing method: LALR
+
+state 0
+
+    (0) S' -> . program
+    (1) program -> . instructions
+    (2) instructions -> . instructions instruction
+    (3) instructions -> . instruction
+    (4) instruction -> . PAPER NUMBER NEWLINE
+    (5) instruction -> . PEN NUMBER NEWLINE
+    (6) instruction -> . LINE NUMBER NUMBER NUMBER NUMBER NEWLINE
+    (7) instruction -> . PAPER NUMBER
+    (8) instruction -> . PEN NUMBER
+    (9) instruction -> . LINE NUMBER NUMBER NUMBER NUMBER
+
+    PAPER           shift and go to state 4
+    PEN             shift and go to state 5
+    LINE            shift and go to state 6
+
+    program                        shift and go to state 1
+    instructions                   shift and go to state 2
+    instruction                    shift and go to state 3
+
+state 1
+
+    (0) S' -> program .
+
+
+
+state 2
+
+    (1) program -> instructions .
+    (2) instructions -> instructions . instruction
+    (4) instruction -> . PAPER NUMBER NEWLINE
+    (5) instruction -> . PEN NUMBER NEWLINE
+    (6) instruction -> . LINE NUMBER NUMBER NUMBER NUMBER NEWLINE
+    (7) instruction -> . PAPER NUMBER
+    (8) instruction -> . PEN NUMBER
+    (9) instruction -> . LINE NUMBER NUMBER NUMBER NUMBER
+
+    $end            reduce using rule 1 (program -> instructions .)
+    PAPER           shift and go to state 4
+    PEN             shift and go to state 5
+    LINE            shift and go to state 6
+
+    instruction                    shift and go to state 7
+
+state 3
+
+    (3) instructions -> instruction .
+
+    PAPER           reduce using rule 3 (instructions -> instruction .)
+    PEN             reduce using rule 3 (instructions -> instruction .)
+    LINE            reduce using rule 3 (instructions -> instruction .)
+    $end            reduce using rule 3 (instructions -> instruction .)
+
+
+state 4
+
+    (4) instruction -> PAPER . NUMBER NEWLINE
+    (7) instruction -> PAPER . NUMBER
+
+    NUMBER          shift and go to state 8
+
+
+state 5
+
+    (5) instruction -> PEN . NUMBER NEWLINE
+    (8) instruction -> PEN . NUMBER
+
+    NUMBER          shift and go to state 9
+
+
+state 6
+
+    (6) instruction -> LINE . NUMBER NUMBER NUMBER NUMBER NEWLINE
+    (9) instruction -> LINE . NUMBER NUMBER NUMBER NUMBER
+
+    NUMBER          shift and go to state 10
+
+
+state 7
+
+    (2) instructions -> instructions instruction .
+
+    PAPER           reduce using rule 2 (instructions -> instructions instruction .)
+    PEN             reduce using rule 2 (instructions -> instructions instruction .)
+    LINE            reduce using rule 2 (instructions -> instructions instruction .)
+    $end            reduce using rule 2 (instructions -> instructions instruction .)
+
+
+state 8
+
+    (4) instruction -> PAPER NUMBER . NEWLINE
+    (7) instruction -> PAPER NUMBER .
+
+    NEWLINE         shift and go to state 11
+    PAPER           reduce using rule 7 (instruction -> PAPER NUMBER .)
+    PEN             reduce using rule 7 (instruction -> PAPER NUMBER .)
+    LINE            reduce using rule 7 (instruction -> PAPER NUMBER .)
+    $end            reduce using rule 7 (instruction -> PAPER NUMBER .)
+
+
+state 9
+
+    (5) instruction -> PEN NUMBER . NEWLINE
+    (8) instruction -> PEN NUMBER .
+
+    NEWLINE         shift and go to state 12
+    PAPER           reduce using rule 8 (instruction -> PEN NUMBER .)
+    PEN             reduce using rule 8 (instruction -> PEN NUMBER .)
+    LINE            reduce using rule 8 (instruction -> PEN NUMBER .)
+    $end            reduce using rule 8 (instruction -> PEN NUMBER .)
+
+
+state 10
+
+    (6) instruction -> LINE NUMBER . NUMBER NUMBER NUMBER NEWLINE
+    (9) instruction -> LINE NUMBER . NUMBER NUMBER NUMBER
+
+    NUMBER          shift and go to state 13
+
+
+state 11
+
+    (4) instruction -> PAPER NUMBER NEWLINE .
+
+    PAPER           reduce using rule 4 (instruction -> PAPER NUMBER NEWLINE .)
+    PEN             reduce using rule 4 (instruction -> PAPER NUMBER NEWLINE .)
+    LINE            reduce using rule 4 (instruction -> PAPER NUMBER NEWLINE .)
+    $end            reduce using rule 4 (instruction -> PAPER NUMBER NEWLINE .)
+
+
+state 12
+
+    (5) instruction -> PEN NUMBER NEWLINE .
+
+    PAPER           reduce using rule 5 (instruction -> PEN NUMBER NEWLINE .)
+    PEN             reduce using rule 5 (instruction -> PEN NUMBER NEWLINE .)
+    LINE            reduce using rule 5 (instruction -> PEN NUMBER NEWLINE .)
+    $end            reduce using rule 5 (instruction -> PEN NUMBER NEWLINE .)
+
+
+state 13
+
+    (6) instruction -> LINE NUMBER NUMBER . NUMBER NUMBER NEWLINE
+    (9) instruction -> LINE NUMBER NUMBER . NUMBER NUMBER
+
+    NUMBER          shift and go to state 14
+
+
+state 14
+
+    (6) instruction -> LINE NUMBER NUMBER NUMBER . NUMBER NEWLINE
+    (9) instruction -> LINE NUMBER NUMBER NUMBER . NUMBER
+
+    NUMBER          shift and go to state 15
+
+
+state 15
+
+    (6) instruction -> LINE NUMBER NUMBER NUMBER NUMBER . NEWLINE
+    (9) instruction -> LINE NUMBER NUMBER NUMBER NUMBER .
+
+    NEWLINE         shift and go to state 16
+    PAPER           reduce using rule 9 (instruction -> LINE NUMBER NUMBER NUMBER NUMBER .)
+    PEN             reduce using rule 9 (instruction -> LINE NUMBER NUMBER NUMBER NUMBER .)
+    LINE            reduce using rule 9 (instruction -> LINE NUMBER NUMBER NUMBER NUMBER .)
+    $end            reduce using rule 9 (instruction -> LINE NUMBER NUMBER NUMBER NUMBER .)
+
+
+state 16
+
+    (6) instruction -> LINE NUMBER NUMBER NUMBER NUMBER NEWLINE .
+
+    PAPER           reduce using rule 6 (instruction -> LINE NUMBER NUMBER NUMBER NUMBER NEWLINE .)
+    PEN             reduce using rule 6 (instruction -> LINE NUMBER NUMBER NUMBER NUMBER NEWLINE .)
+    LINE            reduce using rule 6 (instruction -> LINE NUMBER NUMBER NUMBER NUMBER NEWLINE .)
+    $end            reduce using rule 6 (instruction -> LINE NUMBER NUMBER NUMBER NUMBER NEWLINE .)
+
