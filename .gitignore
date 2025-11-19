@@ -1,0 +1,45 @@
+# ======================================
+# Ignorar carpetas generadas por PyInstaller
+# ======================================
+/dist/
+/build/
+/__pycache__/
+/*.spec
+
+# ======================================
+# Archivos temporales de Python
+# ======================================
+*.pyc
+*.pyo
+*.pyd
+*.pdb
+*.log
+*.tmp
+
+# ======================================
+# Carpetas de cache y configuración
+# ======================================
+/*.egg-info/
+/env/
+/venv/
+/.venv/
+
+# ======================================
+# Archivos del intérprete o depuración
+# ======================================
+/.pytest_cache/
+/.mypy_cache/
+/coverage*
+/.cache/
+
+# ======================================
+# Archivos de sistema Windows
+# ======================================
+Thumbs.db
+desktop.ini
+
+.DS_Store
+
+
+.vscode/
+.idea/
